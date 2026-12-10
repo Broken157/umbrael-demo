@@ -1,33 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0f14">
-<title>Umbrael · Portfólio de Diogo Mascarenhas</title>
-<link rel="stylesheet" href="experiencias.css">
-<script src="experiencia.js" defer></script>
-</head>
-<body class="umbrael">
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="shell-header"><div class="wrap header-inner">
-<a class="home" href="https://broken157.github.io/demonstracoes-projetos/portfolio/"><span aria-hidden="true">DM</span> Diogo Mascarenhas</a>
-<nav aria-label="Links do projeto"><a href="https://broken157.github.io/demonstracoes-projetos/">Demonstrações</a><a href="https://github.com/Broken157/Umbrael">GitHub</a></nav>
-</div></header>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f14"><title>Umbrael · Diogo Mascarenhas</title><link rel="stylesheet" href="experiencias.css"></head>
+<body class="umbrael"><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="shell-header"><div class="wrap header-inner"><a class="home" href="https://broken157.github.io/demonstracoes-projetos/portfolio/"><span aria-hidden="true">DM</span> Diogo Mascarenhas</a><nav aria-label="Links do projeto"><a href="https://broken157.github.io/demonstracoes-projetos/">Demonstrações</a><a href="https://github.com/Broken157/Umbrael">GitHub</a></nav></div></header>
 <main id="conteudo" class="wrap">
-<section class="intro"><p class="kind">Aplicativo Android · Beta 13</p><h1>Umbrael</h1><p class="intro-copy">Um assistente em português para ações no aparelho. Explore o painel de comandos e veja quando ele pede sua confirmação.</p></section>
-<section class="stage umbrael-stage" aria-labelledby="painel">
-<div class="pad"><h2 id="painel">Escolha um comando</h2>
-<div class="scenario-list" aria-label="Comandos de exemplo"><button type="button" class="quiet" data-command="bateria">Consultar bateria</button><button type="button" class="quiet" data-command="pesquise no Google por Spring Boot">Pesquisar no Google</button><button type="button" class="quiet" data-command="abra o ChatGPT">Abrir o ChatGPT</button></div>
-<p class="caption">Esta simulação usa bateria fictícia e não acessa seu aparelho. Ações externas são representadas na tela.</p>
-<div class="actions"><a class="button quiet" href="#gravacao">Ver gravação real</a><a class="button quiet" href="https://github.com/Broken157/Umbrael/releases/tag/v13.0.0-beta02">Baixar beta</a></div></div>
-<div class="phone-wrap"><div class="phone"><div class="phone-top"><span aria-hidden="true"></span><strong>Umbrael</strong></div>
-<p id="assistant-result" class="phone-reply" role="status">Digite um comando ou escolha um exemplo.</p>
-<div id="assistant-confirm" class="actions" hidden><button id="allow-action" type="button">Confirmar</button><button id="cancel-action" class="quiet" type="button">Cancelar</button></div>
-<form id="commands"><label for="command">Comando digitado</label><input id="command" name="command" maxlength="240" placeholder="Ex.: bateria" required><button type="submit">Executar</button></form></div></div>
-</section>
-<section id="gravacao" class="detail two-col"><div><h2>Gravação no Android 15</h2><p>A captura mostra a versão 13.0.0-beta02 no emulador, informando a bateria e pedindo confirmação antes de abrir o navegador.</p><a href="https://github.com/Broken157/Umbrael">Código e instruções de compilação</a></div>
-<video controls playsinline preload="none" poster="https://broken157.github.io/demonstracoes-projetos/umbrael/quadro-android.png" aria-label="Gravação do Umbrael beta no Android 15"><source src="https://broken157.github.io/demonstracoes-projetos/umbrael/Umbrael-13.0.0-beta02-Android-15.webm" type="video/webm"><a href="https://broken157.github.io/demonstracoes-projetos/umbrael/Umbrael-13.0.0-beta02-Android-15.webm">Abrir gravação</a></video></section>
-</main>
-<footer class="wrap footer"><span>Umbrael · Demonstração de projeto</span><a href="https://broken157.github.io/demonstracoes-projetos/portfolio/#umbrael">Voltar ao portfólio</a></footer>
-</body>
-</html>
+<section class="intro"><p class="kind">Android · Kotlin · Beta 13</p><h1>Umbrael</h1><p class="intro-copy">Um assistente em português para consultar o aparelho e encaminhar ações ao aplicativo certo.</p><div class="actions"><a class="button" href="#gravacao">Ver o app em execução</a><a class="button quiet" href="https://github.com/Broken157/Umbrael/releases/tag/v13.0.0-beta02">Baixar beta para Android</a></div></section>
+<section class="detail umbrella-intro"><div><h2>O que ele faz</h2><dl class="capabilities">
+<div><dt>Ações locais</dt><dd>Reconhece comandos como “bateria” pelo interpretador local e lê informações disponíveis no dispositivo.</dd></div>
+<div><dt>Ativação por toque</dt><dd>O mascote flutuante oferece uma entrada para voz. O painel digitado funciona sem usar microfone ou sobreposição.</dd></div>
+<div><dt>Encaminhamento com confirmação</dt><dd>Permite revisar a consulta antes de abrir uma pesquisa no navegador ou encaminhar ao app oficial do ChatGPT, quando instalado.</dd></div>
+<div><dt>Voz e dados</dt><dd>A voz usa o serviço disponível no Android e pode depender da conexão. O texto digitado fica no painel e fica fora do histórico de voz.</dd></div>
+</dl></div><figure class="device-photo"><img src="https://broken157.github.io/demonstracoes-projetos/umbrael/quadro-android.png" alt="Umbrael em execução em um emulador Android 15" loading="lazy"><figcaption>Interface capturada em Android 15.</figcaption></figure></section>
+<section class="detail" aria-labelledby="arquitetura"><h2 id="arquitetura">Como o comando percorre o app</h2><ol class="architecture"><li><strong>Entrada</strong><span>Toque no mascote ou texto no painel.</span></li><li><strong>Interpretação</strong><span>O app identifica se a ação pode ser resolvida no próprio dispositivo.</span></li><li><strong>Execução</strong><span>Mostra a resposta local ou pede confirmação antes de abrir outro aplicativo.</span></li></ol></section>
+<section id="gravacao" class="detail two-col"><div><h2>Gravação da beta</h2><p>Umbrael 13.0.0-beta02 no emulador Android 15. A gravação mostra uma consulta de bateria, a confirmação de uma pesquisa e a abertura do Chrome.</p><p>Defini os fluxos de interação e testei uma versão inicial no Galaxy A51.</p><a href="https://github.com/Broken157/Umbrael">Código, privacidade e instruções de compilação</a></div>
+<video controls playsinline preload="none" poster="https://broken157.github.io/demonstracoes-projetos/umbrael/quadro-android.png" aria-label="Gravação do Umbrael beta no Android 15"><source src="https://broken157.github.io/demonstracoes-projetos/umbrael/Umbrael-13.0.0-beta02-Android-15.webm" type="video/webm"><a href="https://broken157.github.io/demonstracoes-projetos/umbrael/Umbrael-13.0.0-beta02-Android-15.webm">Abrir gravação</a></video></section></main><footer class="wrap footer"><span>Umbrael</span><a href="https://broken157.github.io/demonstracoes-projetos/portfolio/#umbrael">Voltar ao portfólio</a></footer></body></html>
